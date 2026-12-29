@@ -18,8 +18,9 @@ import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 // bytes. The table stores the offset of the kept copy in the compacted
 // tail, which stays valid for later comparisons.
 
-const name = readdirSync("/input")[0];
-const b = readFileSync("/input/" + name);
+const inDir = process.env.MAKEFUN_INPUT_DIR || "/input";
+const name = readdirSync(inDir)[0];
+const b = readFileSync(inDir + "/" + name);
 const n = b.length;
 const u = new Uint8Array(b.buffer, b.byteOffset, n);
 
@@ -114,4 +115,4 @@ for (let i = n - 2; i >= -1; i--) {
   h = 2166136261 | 0;
 }
 
-writeFileSync("/output/" + name.slice(0, -3) + ".out", b.subarray(dest));
+writeFileSync((process.env.MAKEFUN_OUTPUT_DIR || "/output") + "/" + name.slice(0, -3) + ".out", b.subarray(dest));
